@@ -2,6 +2,7 @@
 *~
 gschemas.compiled
 dash-to-panel@jderose9.github.com*.zip
+dash-to-panel@moebius.local*.zip
 *.mo
 po/dash-to-panel.pot
 ui/*.ui.h

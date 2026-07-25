@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> This checkout is the **Dash to Panel (Moebius)** development fork. It is
+> based on upstream tag `v73`, uses the distinct UUID
+> `dash-to-panel@moebius.local`, and is not installed or enabled by default.
+> See [`FORK.md`](FORK.md) before testing it in GNOME Shell.
+
 <p align="left">
   <img src="/media/design/svg/D2P_logo.svg" width="620"/>
 </p>

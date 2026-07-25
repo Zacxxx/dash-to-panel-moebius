@@ -1,6 +1,11 @@
 {
+  "name": "dash-to-panel-moebius",
+  "private": true,
+  "license": "GPL-2.0-or-later",
   "type": "module",
   "scripts": {
+    "build": "./scripts/build.sh",
+    "verify": "./scripts/verify.sh",
     "lint": "prettier 'src/**/*.js' --write && eslint 'src/**/*.js' --fix"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 # Basic Makefile
 
-UUID = dash-to-panel@jderose9.github.com
+UUID = dash-to-panel@moebius.local
 MODULES = src/*.js src/stylesheet.css metadata.json COPYING README.md
 UI_MODULES = ui/*.ui
 IMAGES = ./* ../media/design/svg/dash-to-panel-logo-light.svg
@@ -15,7 +15,7 @@ else
 	INSTALLBASE = $(DESTDIR)/usr/share/gnome-shell/extensions
 	SHARE_PREFIX = $(DESTDIR)/usr/share
 endif
-INSTALLNAME = dash-to-panel@jderose9.github.com
+INSTALLNAME = dash-to-panel@moebius.local
 
 # The command line passed variable VERSION is used to set the version string
 # in the metadata and in the generated zip-file. If no VERSION is passed, the
@@ -41,7 +41,7 @@ clean:
 
 extension: ./schemas/gschemas.compiled $(MSGSRC:.po=.mo)
 
-./schemas/gschemas.compiled: ./schemas/org.gnome.shell.extensions.dash-to-panel.gschema.xml
+./schemas/gschemas.compiled: ./schemas/org.gnome.shell.extensions.dash-to-panel-moebius.gschema.xml
 	glib-compile-schemas ./schemas/
 
 potfile: ./po/dash-to-panel.pot
@@ -104,7 +104,7 @@ _build: all
 		lf=_build/locale/`basename $$l .mo`; \
 		mkdir -p $$lf; \
 		mkdir -p $$lf/LC_MESSAGES; \
-		cp $$l $$lf/LC_MESSAGES/dash-to-panel.mo; \
+		cp $$l $$lf/LC_MESSAGES/dash-to-panel-moebius.mo; \
 	done;
 ifneq ($(and $(COMMIT),$(VERSION)),)
 	sed -i 's/"version": [[:digit:]][[:digit:]]*/"version": $(VERSION),\n"commit": "$(COMMIT)"/'  _build/metadata.json;

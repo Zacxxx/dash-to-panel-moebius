@@ -60,7 +60,9 @@ export default class DashToPanelExtension extends Extension {
 
   async enable() {
     DTP_EXTENSION = this
-    SETTINGS = this.getSettings('org.gnome.shell.extensions.dash-to-panel')
+    SETTINGS = this.getSettings(
+      'org.gnome.shell.extensions.dash-to-panel-moebius',
+    )
     DESKTOPSETTINGS = new Gio.Settings({
       schema_id: 'org.gnome.desktop.interface',
     })
@@ -181,7 +183,7 @@ export default class DashToPanelExtension extends Extension {
     if (SETTINGS.get_boolean('prefs-opened')) {
       let prefsWindow = Utils.getAllMetaWindows().find(
         (w) =>
-          w.title == 'Dash to Panel' &&
+          w.title == 'Dash to Panel (Moebius)' &&
           w.wm_class == 'org.gnome.Shell.Extensions',
       )
 
