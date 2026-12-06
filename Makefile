@@ -17,21 +17,14 @@ else
 endif
 INSTALLNAME = dash-to-panel@moebius.local
 
-# The command line passed variable VERSION is used to set the version string
-# in the metadata and in the generated zip-file. If no VERSION is passed, the
-# version is pulled from the latest git tag and the current commit SHA1 is
-# added to the metadata
+# An explicit numeric VERSION overrides the packaged extension version.
+# By default keep the version in metadata.json, including in source archives.
 ifdef VERSION
     ifdef TARGET
 		FILESUFFIX = _v$(VERSION)_$(TARGET)
 	else
 		FILESUFFIX = _v$(VERSION)
 	endif
-else
-	LATEST_TAG = $(shell git describe --match "v[0-9]*" --abbrev=0 --tags HEAD)
-	VERSION = $(LATEST_TAG:v%=%)
-	COMMIT = $(shell git rev-parse HEAD)
-	FILESUFFIX =
 endif
 
 all: extension
@@ -106,8 +99,6 @@ _build: all
 		mkdir -p $$lf/LC_MESSAGES; \
 		cp $$l $$lf/LC_MESSAGES/dash-to-panel-moebius.mo; \
 	done;
-ifneq ($(and $(COMMIT),$(VERSION)),)
-	sed -i 's/"version": [[:digit:]][[:digit:]]*/"version": $(VERSION),\n"commit": "$(COMMIT)"/'  _build/metadata.json;
-else ifneq ($(VERSION),)
+ifdef VERSION
 	sed -i 's/"version": [[:digit:]][[:digit:]]*/"version": $(VERSION)/'  _build/metadata.json;
 endif

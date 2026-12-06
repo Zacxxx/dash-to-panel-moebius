@@ -2,11 +2,11 @@
   "extension-id": "dash-to-panel-moebius",
   "uuid": "dash-to-panel@moebius.local",
   "name": "Dash to Panel (Moebius)",
-  "description": "A local development fork of Dash to Panel for iterating on Ubuntu and GNOME Shell behavior.\n\nBased on Dash to Panel by @jderose9, @charlesg99, and its contributors.",
+  "description": "A Dash to Panel fork with separate settings for GNOME Shell.\n\nBased on Dash to Panel by @jderose9, @charlesg99, and its contributors.",
   "shell-version": [ "46", "47", "48", "49", "50" ],
-  "url": "https://github.com/home-sweet-gnome/dash-to-panel",
+  "url": "https://github.com/Zacxxx/dash-to-panel-moebius",
   "gettext-domain": "dash-to-panel-moebius",
-  "version": 9999,
+  "version": 1,
   "donations": {
       "paypal": "charlesg99"
   }

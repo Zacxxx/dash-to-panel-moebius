@@ -1,8 +1,17 @@
 # Dash to Panel (Moebius)
 
-This repository is a local development fork of
+This is a development fork of
 [Dash to Panel](https://github.com/home-sweet-gnome/dash-to-panel), based on
 upstream tag `v73`.
+
+## Install the alpha
+
+Download the ZIP from [GitHub Releases](https://github.com/Zacxxx/dash-to-panel-moebius/releases) and run
+`gnome-extensions install ./dash-to-panel@moebius.local.zip`. Reopen your session
+if the Extensions app does not discover the new UUID. Before enabling the fork,
+disable upstream Dash to Panel to give the fork sole control of the main panel.
+The alpha passed packaging and schema checks. Live Shell behavior still needs
+verification across the GNOME versions declared in the metadata.
 
 ## Identity
 
